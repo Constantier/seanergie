@@ -6,6 +6,9 @@ import os
 app = Flask(__name__)
 DATABASE = 'seanergie.db'
 
+# Initialize database when app starts (important for production deployments)
+init_db()
+
 def get_db():
     """Get database connection"""
     conn = sqlite3.connect(DATABASE)
@@ -143,6 +146,9 @@ def init_db():
     conn.commit()
     conn.close()
 
+# Initialize database when module is imported (important for production with gunicorn)
+init_db()
+
 @app.route('/')
 def index():
     """Main dashboard with gauge"""
@@ -184,7 +190,7 @@ def create_aliment():
 
     if not name:
         return jsonify({'error': 'Name is required'}), 400
-    
+
     # Convert to float, handling both string and number inputs
     try:
         kcal_per_100g = float(kcal_per_100g)
@@ -234,7 +240,7 @@ def init_default_aliments():
         ('Barre de céréales', 380),
         ('Muesli bar', 420),
         ('Biscuits énergétiques', 480),
-        
+
         # Fruits secs et noix
         ('Amandes', 579),
         ('Noix', 654),
@@ -243,26 +249,26 @@ def init_default_aliments():
         ('Abricots secs', 241),
         ('Dattes', 282),
         ('Banane séchée', 346),
-        
+
         # Produits lyophilisés et déshydratés
         ('Repas lyophilisé (moyen)', 350),
         ('Soupe déshydratée', 320),
         ('Pâtes déshydratées', 350),
         ('Riz déshydraté', 360),
-        
+
         # Conserves
         ('Thon en conserve', 184),
         ('Sardines en conserve', 208),
         ('Maquereau en conserve', 205),
         ('Haricots en conserve', 99),
         ('Lentilles en conserve', 106),
-        
+
         # Produits laitiers et fromages
         ('Fromage à pâte dure', 350),
         ('Fromage à pâte molle', 300),
         ('Beurre de cacahuète', 588),
         ('Lait en poudre', 496),
-        
+
         # Pain et céréales
         ('Pain de mie', 265),
         ('Biscottes', 400),
@@ -270,37 +276,37 @@ def init_default_aliments():
         ('Pain complet', 247),
         ('Riz cuit', 130),
         ('Pâtes cuites', 131),
-        
+
         # Charcuterie et protéines
         ('Jambon sec', 258),
         ('Saucisson', 301),
         ('Chorizo', 455),
         ('Œufs (moyen)', 155),
-        
+
         # Boissons énergétiques
         ('Boisson énergétique (poudre)', 380),
         ('Gel énergétique', 250),
         ('Miel', 304),
         ('Confiture', 250),
-        
+
         # Chocolat et sucreries
         ('Chocolat noir', 546),
         ('Chocolat au lait', 535),
         ('Bonbons énergétiques', 380),
-        
+
         # Fruits frais (pour les premiers jours)
         ('Banane', 89),
         ('Pomme', 52),
         ('Orange', 47),
         ('Pomme de terre cuite', 87),
-        
+
         # Autres
         ('Huile d\'olive', 884),
         ('Margarine', 717),
         ('Sucre', 387),
         ('Café instantané', 241),
     ]
-    
+
     conn = get_db()
     cursor = conn.cursor()
     inserted = 0
@@ -505,7 +511,7 @@ def get_energy_balance():
     })
 
 if __name__ == '__main__':
-    init_db()
+    # Database already initialized at module level
     # Use PORT environment variable if available (for cloud deployment)
     port = int(os.environ.get('PORT', 5001))
     debug = os.environ.get('FLASK_ENV') == 'development'
