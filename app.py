@@ -6,9 +6,6 @@ import os
 app = Flask(__name__)
 DATABASE = 'seanergie.db'
 
-# Initialize database when app starts (important for production deployments)
-init_db()
-
 def get_db():
     """Get database connection"""
     conn = sqlite3.connect(DATABASE)
@@ -147,6 +144,7 @@ def init_db():
     conn.close()
 
 # Initialize database when module is imported (important for production with gunicorn)
+# This ensures tables are created even when running with gunicorn
 init_db()
 
 @app.route('/')
