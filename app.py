@@ -15,6 +15,7 @@ def get_db():
 def init_db():
     """Initialize database with tables"""
     conn = get_db()
+    conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
 
     # Aliments table
@@ -58,6 +59,7 @@ def init_db():
         ''', (datetime.now().isoformat(), 250))
 
     # Insert default aliments (only if they don't exist)
+    # This runs every time to ensure aliments are available
     default_aliments = [
             # Barres énergétiques et snacks
             ('Barre énergétique', 450),
@@ -177,11 +179,19 @@ def get_aliments():
 def create_aliment():
     """Create a new aliment"""
     data = request.json
-    name = data.get('name')
+    name = data.get('name', '').strip()
     kcal_per_100g = data.get('kcal_per_100g')
 
-    if not name or not kcal_per_100g:
-        return jsonify({'error': 'Name and kcal_per_100g are required'}), 400
+    if not name:
+        return jsonify({'error': 'Name is required'}), 400
+    
+    # Convert to float, handling both string and number inputs
+    try:
+        kcal_per_100g = float(kcal_per_100g)
+        if kcal_per_100g < 0:
+            return jsonify({'error': 'kcal_per_100g must be positive'}), 400
+    except (ValueError, TypeError):
+        return jsonify({'error': 'kcal_per_100g must be a valid number'}), 400
 
     conn = get_db()
     cursor = conn.cursor()
@@ -197,6 +207,9 @@ def create_aliment():
     except sqlite3.IntegrityError:
         conn.close()
         return jsonify({'error': 'Aliment with this name already exists'}), 400
+    except Exception as e:
+        conn.close()
+        return jsonify({'error': f'Database error: {str(e)}'}), 500
 
 @app.route('/api/aliments/<int:aliment_id>', methods=['DELETE'])
 def delete_aliment(aliment_id):
@@ -210,6 +223,100 @@ def delete_aliment(aliment_id):
     if deleted:
         return jsonify({'message': 'Aliment deleted'}), 200
     return jsonify({'error': 'Aliment not found'}), 404
+
+@app.route('/api/aliments/init-defaults', methods=['POST'])
+def init_default_aliments():
+    """Initialize default aliments (useful for deployment)"""
+    default_aliments = [
+        # Barres énergétiques et snacks
+        ('Barre énergétique', 450),
+        ('Barre protéinée', 400),
+        ('Barre de céréales', 380),
+        ('Muesli bar', 420),
+        ('Biscuits énergétiques', 480),
+        
+        # Fruits secs et noix
+        ('Amandes', 579),
+        ('Noix', 654),
+        ('Noisettes', 628),
+        ('Raisins secs', 299),
+        ('Abricots secs', 241),
+        ('Dattes', 282),
+        ('Banane séchée', 346),
+        
+        # Produits lyophilisés et déshydratés
+        ('Repas lyophilisé (moyen)', 350),
+        ('Soupe déshydratée', 320),
+        ('Pâtes déshydratées', 350),
+        ('Riz déshydraté', 360),
+        
+        # Conserves
+        ('Thon en conserve', 184),
+        ('Sardines en conserve', 208),
+        ('Maquereau en conserve', 205),
+        ('Haricots en conserve', 99),
+        ('Lentilles en conserve', 106),
+        
+        # Produits laitiers et fromages
+        ('Fromage à pâte dure', 350),
+        ('Fromage à pâte molle', 300),
+        ('Beurre de cacahuète', 588),
+        ('Lait en poudre', 496),
+        
+        # Pain et céréales
+        ('Pain de mie', 265),
+        ('Biscottes', 400),
+        ('Crackers', 450),
+        ('Pain complet', 247),
+        ('Riz cuit', 130),
+        ('Pâtes cuites', 131),
+        
+        # Charcuterie et protéines
+        ('Jambon sec', 258),
+        ('Saucisson', 301),
+        ('Chorizo', 455),
+        ('Œufs (moyen)', 155),
+        
+        # Boissons énergétiques
+        ('Boisson énergétique (poudre)', 380),
+        ('Gel énergétique', 250),
+        ('Miel', 304),
+        ('Confiture', 250),
+        
+        # Chocolat et sucreries
+        ('Chocolat noir', 546),
+        ('Chocolat au lait', 535),
+        ('Bonbons énergétiques', 380),
+        
+        # Fruits frais (pour les premiers jours)
+        ('Banane', 89),
+        ('Pomme', 52),
+        ('Orange', 47),
+        ('Pomme de terre cuite', 87),
+        
+        # Autres
+        ('Huile d\'olive', 884),
+        ('Margarine', 717),
+        ('Sucre', 387),
+        ('Café instantané', 241),
+    ]
+    
+    conn = get_db()
+    cursor = conn.cursor()
+    inserted = 0
+    for name, kcal in default_aliments:
+        try:
+            cursor.execute('''
+                INSERT OR IGNORE INTO aliments (name, kcal_per_100g)
+                VALUES (?, ?)
+            ''', (name, kcal))
+            if cursor.rowcount > 0:
+                inserted += 1
+        except Exception as e:
+            print(f"Error inserting {name}: {e}")
+    conn.commit()
+    conn.close()
+    return jsonify({'message': f'{inserted} aliments ajoutés'}), 200
 
 @app.route('/api/consumption', methods=['GET'])
 def get_consumption():

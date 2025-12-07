@@ -16,7 +16,8 @@
 
             <div class="form-group">
                 <label for="kcal-per-100g" data-i18n="aliments.kcalPer100g">Kcal per 100g</label>
-                <input type="number" id="kcal-per-100g" step="0.1" min="0" required>
+                <input type="text" id="kcal-per-100g" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" required>
+                <small id="kcal-hint" data-i18n="aliments.kcalHint">Use a point or comma for decimals</small>
             </div>
 
             <div class="form-group">

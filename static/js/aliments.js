@@ -50,11 +50,22 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
 
         const name = document.getElementById('aliment-name').value.trim();
-        const kcalPer100g = parseFloat(document.getElementById('kcal-per-100g').value);
+        const kcalInput = document.getElementById('kcal-per-100g').value;
         const submitButton = form.querySelector('button[type="submit"]');
 
-        if (!name || !kcalPer100g) {
+        if (!name) {
             showBanner(t('aliments.fillFields'), 'error', submitButton);
+            return;
+        }
+
+        // Handle both comma and dot as decimal separator
+        const kcalPer100g = parseFloat(kcalInput.replace(',', '.'));
+        
+        if (isNaN(kcalPer100g) || kcalPer100g < 0) {
+            const errorMsg = currentLanguage === 'fr' 
+                ? 'Veuillez entrer un nombre valide pour les kcal/100g'
+                : 'Please enter a valid number for kcal/100g';
+            showBanner(errorMsg, 'error', submitButton);
             return;
         }
 

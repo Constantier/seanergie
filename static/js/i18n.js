@@ -48,6 +48,7 @@ const translations = {
         'aliments.addNew': 'Add New Aliment',
         'aliments.name': 'Name',
         'aliments.kcalPer100g': 'Kcal per 100g',
+        'aliments.kcalHint': 'Use a point or comma for decimals',
         'aliments.add': 'Add Aliment',
         'aliments.registered': 'Registered Aliments',
         'aliments.noAliments': 'No aliments registered yet',
@@ -122,6 +123,7 @@ const translations = {
         'aliments.addNew': 'Ajouter un nouvel aliment',
         'aliments.name': 'Nom',
         'aliments.kcalPer100g': 'Kcal pour 100g',
+        'aliments.kcalHint': 'Utilisez un point ou une virgule pour les décimales',
         'aliments.add': 'Ajouter l\'aliment',
         'aliments.registered': 'Aliments enregistrés',
         'aliments.noAliments': 'Aucun aliment enregistré',
@@ -184,6 +186,12 @@ function updatePageLanguage() {
         const key = element.getAttribute('data-i18n-title');
         element.title = t(key);
     });
+    
+    // Update hint text
+    const kcalHint = document.getElementById('kcal-hint');
+    if (kcalHint) {
+        kcalHint.textContent = t('aliments.kcalHint');
+    }
 
     // Trigger custom event for other scripts to update
     window.dispatchEvent(new CustomEvent('languageChanged', { detail: { language: currentLanguage } }));
