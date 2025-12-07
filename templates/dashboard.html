@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Seanergie{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1 data-i18n="dashboard.title">Energy Balance Dashboard</h1>
+
+    <div class="gauge-container">
+        <svg class="gauge" viewBox="0 0 200 120">
+            <!-- Background arc -->
+            <path d="M 20 100 A 80 80 0 0 1 180 100"
+                  fill="none"
+                  stroke="#e0e0e0"
+                  stroke-width="20"
+                  stroke-linecap="round"/>
+
+            <!-- Deficit zone (red) -->
+            <path id="deficit-arc"
+                  d="M 20 100 A 80 80 0 0 1 100 20"
+                  fill="none"
+                  stroke="#ff4444"
+                  stroke-width="20"
+                  stroke-linecap="round"
+                  opacity="0.3"/>
+
+            <!-- Surplus zone (green) -->
+            <path id="surplus-arc"
+                  d="M 100 20 A 80 80 0 0 1 180 100"
+                  fill="none"
+                  stroke="#44ff44"
+                  stroke-width="20"
+                  stroke-linecap="round"
+                  opacity="0.3"/>
+
+            <!-- Needle -->
+            <line id="needle"
+                  x1="100"
+                  y1="100"
+                  x2="100"
+                  y2="30"
+                  stroke="#333"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  transform="rotate(0 100 100)"/>
+
+            <!-- Center circle -->
+            <circle cx="100" cy="100" r="8" fill="#333"/>
+
+            <!-- Labels -->
+            <text x="20" y="115" font-size="12" fill="#666" data-i18n="dashboard.deficit">Deficit</text>
+            <text x="100" y="15" font-size="12" fill="#666" text-anchor="middle" data-i18n="dashboard.balance">Balance</text>
+            <text x="180" y="115" font-size="12" fill="#666" text-anchor="end" data-i18n="dashboard.surplus">Surplus</text>
+        </svg>
+
+        <div class="gauge-value" id="balance-value">0 kcal</div>
+        <div class="gauge-status" id="balance-status" data-i18n="dashboard.status.loading">Loading...</div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3 data-i18n="dashboard.totalConsumed">Total Consumed</h3>
+            <div class="stat-value" id="total-consumed">0 kcal</div>
+        </div>
+        <div class="stat-card">
+            <h3 data-i18n="dashboard.expectedConsumption">Expected Consumption</h3>
+            <div class="stat-value" id="expected-consumption">0 kcal</div>
+        </div>
+        <div class="stat-card">
+            <h3 data-i18n="dashboard.timeElapsed">Time Elapsed</h3>
+            <div class="stat-value" id="time-elapsed">0h</div>
+        </div>
+        <div class="stat-card">
+            <h3 data-i18n="dashboard.avgRate">Avg Consumption Rate</h3>
+            <div class="stat-value" id="avg-rate">0 kcal/h</div>
+        </div>
+    </div>
+
+    <div class="recent-consumption">
+        <h2 data-i18n="dashboard.recentConsumption">Recent Consumption</h2>
+        <div id="recent-list" class="consumption-list"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
