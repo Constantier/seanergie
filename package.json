@@ -1,6 +1,6 @@
 {
   "name": "seanergie",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Suivi calorique pour navigateurs en course",
   "main": "main.js",
   "scripts": {
@@ -13,7 +13,12 @@
     "release": "electron-builder --win --mac --x64 --publish always",
     "postinstall": "electron-builder install-app-deps"
   },
-  "keywords": ["electron", "calories", "sailing", "navigation"],
+  "keywords": [
+    "electron",
+    "calories",
+    "sailing",
+    "navigation"
+  ],
   "author": "Constantin Talandier",
   "license": "MIT",
   "repository": {
@@ -42,11 +47,15 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },
