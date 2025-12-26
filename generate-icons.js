@@ -55,11 +55,11 @@ async function createAppIcon() {
   const filepath = path.join(iconsDir, 'icon.png');
 
   await sharp(sourcePath)
-    .resize(256, 256)
+    .resize(512, 512)
     .png()
     .toFile(filepath);
 
-  console.log(`Created: ${filepath}`);
+  console.log(`Created: ${filepath} (512x512)`);
 }
 
 // Main function
