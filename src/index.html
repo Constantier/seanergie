@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Seanergie - Suivi calorique</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/themes/light.css">
+  <link rel="stylesheet" href="css/themes/night.css">
+  <link rel="stylesheet" href="css/themes/sea-night.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Navigation -->
+    <nav class="main-nav">
+      <div class="nav-tabs">
+        <button data-screen="dashboard" class="nav-btn active">Tableau de bord</button>
+        <button data-screen="feeding" class="nav-btn">Alimentation</button>
+        <button data-screen="aliments" class="nav-btn">Aliments</button>
+        <button data-screen="params" class="nav-btn">Paramètres</button>
+      </div>
+      <div class="theme-toggle">
+        <button data-theme="light" class="theme-btn active" title="Thème clair">☀️</button>
+        <button data-theme="night" class="theme-btn" title="Thème nuit">🌙</button>
+        <button data-theme="sea-night" class="theme-btn" title="Nuit maritime">🌊</button>
+      </div>
+    </nav>
+
+    <!-- Screens Container -->
+    <main class="screens-container">
+      <!-- Dashboard Screen -->
+      <div id="screen-dashboard" class="screen active">
+        <h1>Tableau de bord</h1>
+        <div class="dashboard-container">
+          <div class="gauge-section">
+            <calorie-gauge id="main-gauge"></calorie-gauge>
+            <div id="balance-text" class="balance-text">0 cal</div>
+          </div>
+
+          <div class="stats-cards">
+            <div class="stat-card">
+              <h3>Temps écoulé</h3>
+              <div id="elapsed-time" class="stat-value">00:00</div>
+            </div>
+            <div class="stat-card">
+              <h3>Calories consommées</h3>
+              <div id="consumed-calories" class="stat-value">0 cal</div>
+            </div>
+            <div class="stat-card">
+              <h3>Calories attendues</h3>
+              <div id="expected-calories" class="stat-value">0 cal</div>
+            </div>
+          </div>
+
+          <div class="recent-consumptions">
+            <h3>Dernières consommations</h3>
+            <div id="recent-list" class="consumption-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feeding Screen -->
+      <div id="screen-feeding" class="screen">
+        <h1>Alimentation</h1>
+        <div class="feeding-container">
+          <div class="form-section">
+            <h3>Ajouter une consommation</h3>
+            <form id="consumption-form">
+              <div class="form-group">
+                <label for="aliment-select">Aliment</label>
+                <select id="aliment-select" required>
+                  <option value="">Sélectionner un aliment...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="quantity-input">Quantité (grammes)</label>
+                <input type="number" id="quantity-input" min="1" step="1" required>
+              </div>
+              <div class="form-group">
+                <label for="datetime-input">Date et heure</label>
+                <input type="datetime-local" id="datetime-input" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </form>
+          </div>
+
+          <div class="history-section">
+            <h3>Historique</h3>
+            <div id="consumption-history" class="consumption-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aliments Screen -->
+      <div id="screen-aliments" class="screen">
+        <h1>Aliments</h1>
+        <div class="aliments-container">
+          <div class="form-section">
+            <h3>Ajouter un aliment</h3>
+            <form id="aliment-form">
+              <div class="form-group">
+                <label for="aliment-name">Nom</label>
+                <input type="text" id="aliment-name" required>
+              </div>
+              <div class="form-group">
+                <label for="aliment-calories">Calories / 100g</label>
+                <input type="number" id="aliment-calories" min="1" step="1" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Ajouter</button>
+            </form>
+          </div>
+
+          <div class="list-section">
+            <h3>Liste des aliments</h3>
+            <div id="aliments-list" class="aliments-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Params Screen -->
+      <div id="screen-params" class="screen">
+        <h1>Paramètres</h1>
+        <div class="params-container">
+          <form id="params-form">
+            <div class="form-group">
+              <label for="start-time">Heure de départ</label>
+              <input type="datetime-local" id="start-time" required>
+            </div>
+            <div class="form-group">
+              <label for="calories-per-hour">Calories par heure</label>
+              <input type="number" id="calories-per-hour" min="1" step="1" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+          </form>
+
+          <div class="update-section">
+            <h3>Mises à jour</h3>
+            <button id="check-updates-btn" class="btn btn-primary">Vérifier les mises à jour</button>
+            <p id="update-status" class="update-status"></p>
+            <p class="version-info">Version actuelle: <span id="app-version">1.0.0</span></p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/data-manager.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/theme-manager.js"></script>
+  <script src="js/components/gauge.js"></script>
+  <script src="js/screens/dashboard.js"></script>
+  <script src="js/screens/feeding.js"></script>
+  <script src="js/screens/aliments.js"></script>
+  <script src="js/screens/params.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

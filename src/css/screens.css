@@ -1,0 +1,191 @@
+/* Screen Layouts */
+
+.screens-container {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.screen {
+  display: none;
+  padding: var(--spacing-xl);
+  height: 100%;
+  overflow-y: auto;
+  animation: fadeIn var(--transition-normal);
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Dashboard Screen */
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gauge-section {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.balance-text {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  margin-top: var(--spacing-lg);
+}
+
+.balance-text.deficit {
+  color: var(--gauge-deficit);
+}
+
+.balance-text.balanced {
+  color: var(--gauge-balanced);
+}
+
+.balance-text.surplus {
+  color: var(--gauge-surplus);
+}
+
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.recent-consumptions {
+  background-color: var(--bg-card);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+}
+
+.recent-consumptions h3 {
+  margin-bottom: var(--spacing-md);
+}
+
+/* Feeding Screen */
+.feeding-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.history-section {
+  background-color: var(--bg-card);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+}
+
+.history-section h3 {
+  margin-bottom: var(--spacing-md);
+}
+
+/* Aliments Screen */
+.aliments-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.list-section {
+  background-color: var(--bg-card);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+}
+
+.list-section h3 {
+  margin-bottom: var(--spacing-md);
+}
+
+.aliments-grid {
+  display: grid;
+  gap: var(--spacing-sm);
+}
+
+/* Params Screen */
+.params-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.params-container form {
+  background-color: var(--bg-card);
+  padding: var(--spacing-xl);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.update-section {
+  background-color: var(--bg-card);
+  padding: var(--spacing-xl);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+}
+
+.update-section h3 {
+  margin-bottom: var(--spacing-md);
+}
+
+.update-status {
+  margin-top: var(--spacing-md);
+  font-weight: var(--font-weight-medium);
+  min-height: 24px;
+}
+
+.version-info {
+  margin-top: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-nav {
+    flex-direction: column;
+  }
+
+  .nav-tabs {
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    flex: 1 1 50%;
+    min-width: 150px;
+  }
+
+  .theme-toggle {
+    border-left: none;
+    border-top: var(--border-width) solid var(--border-color);
+    padding: var(--spacing-sm);
+    justify-content: center;
+  }
+
+  .screen {
+    padding: var(--spacing-md);
+  }
+
+  .stats-cards {
+    grid-template-columns: 1fr;
+  }
+
+  calorie-gauge {
+    max-width: 300px;
+    height: 200px;
+  }
+
+  .balance-text {
+    font-size: var(--font-size-2xl);
+  }
+}

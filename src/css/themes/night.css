@@ -1,0 +1,32 @@
+/* Night Theme - Dark Gray with Blue accents */
+
+[data-theme="night"] {
+  /* Primary Colors */
+  --color-primary: #3b82f6;      /* Bleu */
+  --color-primary-dark: #2563eb;
+  --color-primary-light: #60a5fa;
+
+  /* Backgrounds - Dark grays */
+  --bg-primary: #0f172a;         /* Gris très foncé */
+  --bg-secondary: #1e293b;       /* Gris foncé */
+  --bg-card: #1e293b;            /* Gris foncé */
+  --bg-input: #334155;           /* Gris moyen */
+
+  /* Text Colors - Light */
+  --text-primary: #f1f5f9;       /* Blanc cassé */
+  --text-secondary: #cbd5e1;     /* Gris clair */
+  --text-muted: #94a3b8;         /* Gris moyen */
+  --text-inverse: #0f172a;       /* Foncé */
+
+  /* Borders */
+  --border-color: #334155;       /* Gris moyen */
+
+  /* Gauge Colors (slightly adjusted for dark background) */
+  --gauge-bg: #334155;           /* Gris moyen */
+  --gauge-needle: #f1f5f9;       /* Blanc cassé */
+
+  /* Shadows (lighter for dark theme) */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}

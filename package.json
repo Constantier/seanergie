@@ -1,0 +1,94 @@
+{
+  "name": "seanergie",
+  "version": "1.0.0",
+  "description": "Suivi calorique pour navigateurs en course",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "prestart": "node generate-icons.js",
+    "build": "electron-builder --win --x64 --publish never",
+    "build:mac": "electron-builder --mac --x64 --publish never",
+    "build:arm": "electron-builder --win portable --arm64 --publish never",
+    "prebuild": "node generate-icons.js",
+    "release": "electron-builder --win --mac --x64 --publish always",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": ["electron", "calories", "sailing", "navigation"],
+  "author": "Constantin Talandier",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/seanergie.git"
+  },
+  "dependencies": {
+    "electron-updater": "^6.1.7"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "sharp": "^0.33.0"
+  },
+  "build": {
+    "appId": "com.seanergie.app",
+    "productName": "Seanergie",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "YOUR_USERNAME",
+        "repo": "seanergie"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "Seanergie-${version}-portable.exe"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.healthcare-fitness"
+    },
+    "dmg": {
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  }
+}

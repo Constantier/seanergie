@@ -1,112 +1,209 @@
-# Seanergie - Seaman Energy Tracking System
+# Seanergie
 
-A web application for tracking food consumption and energy balance for seamen during races. The system helps monitor if a seaman is in energy deficit or surplus compared to expected consumption.
+Application de suivi calorique pour navigateurs en course. Permet aux marins de suivre leur consommation énergétique en temps réel pendant une régate.
 
-## Features
+## Fonctionnalités
 
-- **Food Consumption Tracking**: Register food consumption with pre-registered aliments
-- **Aliment Management**: Add and manage aliments with their kcal per 100g values
-- **Energy Balance Calculation**: Automatically calculates energy balance based on:
-  - Total kcal consumed since race start
-  - Expected energy consumption (time elapsed × average consumption rate)
-- **Visual Gauge**: Dashboard with a gauge showing energy deficit/surplus status
-- **Settings**: Configure race start time and average energy consumption rate
-- **Local Time Support**: Uses local time by default, with option for custom date/time
+### 📊 Tableau de bord
+- Jauge visuelle indiquant le déficit ou surplus calorique
+- Temps écoulé depuis le début de la course
+- Calories consommées vs calories attendues
+- Liste des dernières consommations
+
+### 🍽️ Alimentation
+- Enregistrement rapide des consommations
+- Sélection d'aliment depuis une base de données
+- Quantité et date/heure personnalisables
+- Historique complet avec suppression possible
+
+### 📚 Aliments
+- Base de données d'aliments pré-remplie
+- Ajout d'aliments personnalisés
+- Calories par 100g
+- Suppression avec vérification d'utilisation
+
+### ⚙️ Paramètres
+- Configuration de l'heure de départ
+- Définition des calories par heure cibles
+- Choix du thème (Clair/Nuit/Nuit maritime)
+
+### 🎨 Thèmes
+- **Clair** : Palette jaune/or pour utilisation diurne
+- **Nuit** : Fond sombre avec accents bleus
+- **Nuit maritime** : Tons rouges pour préserver la vision nocturne
+
+### 💾 System Tray
+- L'application continue en arrière-plan
+- Icône de statut colorée (rouge/jaune/vert)
+- Menu contextuel pour ouvrir/quitter
 
 ## Installation
 
-### Prerequisites
+### Prérequis
+- Node.js v16 ou supérieur
+- npm v7 ou supérieur
 
-- Python 3.7 or higher
-- pip (Python package manager)
+### Installation des dépendances
 
-### Setup
-
-1. Install dependencies:
 ```bash
-pip install -r requirements.txt
+npm install
 ```
 
-2. Run the application:
+### Génération des icônes
+
 ```bash
-python app.py
+node generate-icons.js
 ```
 
-3. Open your browser and navigate to:
-```
-http://localhost:5001
-```
+Cela créera des fichiers SVG temporaires. Pour de vraies icônes PNG/ICO, consultez `src/assets/icons/README.md`.
 
-For Raspberry Pi access from other devices on the network:
-```
-http://<raspberry-pi-ip>:5001
-```
+## Développement
 
-## Usage
+### Lancer l'application en mode développement
 
-### Initial Setup
-
-1. **Configure Settings** (`/settings`):
-   - Set the race start time
-   - Set the average energy consumption (default: 250 kcal/hour)
-
-2. **Add Aliments** (`/aliments`):
-   - Add food items with their kcal per 100g values
-   - Example: "Banana", 89 kcal/100g
-
-### Daily Use
-
-1. **Register Food Consumption** (`/food`):
-   - Select an aliment from the dropdown
-   - Enter quantity in grams
-   - Optionally set a custom date/time (defaults to current time)
-   - Click "Register Consumption"
-
-2. **Monitor Energy Balance** (`/`):
-   - View the gauge showing deficit/surplus status
-   - Check statistics: total consumed, expected consumption, time elapsed
-   - Review recent consumption history
-
-## Project Structure
-
-```
-seanergie/
-├── app.py                 # Flask application and API
-├── requirements.txt       # Python dependencies
-├── seanergie.db          # SQLite database (created automatically)
-├── templates/            # HTML templates
-│   ├── base.html
-│   ├── dashboard.html
-│   ├── food.html
-│   ├── aliments.html
-│   └── settings.html
-└── static/
-    ├── css/
-    │   └── style.css
-    └── js/
-        ├── common.js
-        ├── dashboard.js
-        ├── food.js
-        ├── aliments.js
-        └── settings.js
+```bash
+npm start
 ```
 
-## Database Schema
+Cela ouvrira l'application Electron avec les DevTools activés.
 
-- **aliments**: Stores food items with kcal values
-- **food_consumption**: Records of food consumption with timestamps
-- **race_settings**: Race configuration (start time, consumption rate)
+### Structure du projet
 
-## Notes
+```
+seanergie_2/
+├── main.js                  # Processus principal Electron
+├── preload.js               # Script de préchargement (IPC sécurisé)
+├── package.json             # Configuration npm
+├── generate-icons.js        # Générateur d'icônes SVG
+├── src/
+│   ├── index.html           # Point d'entrée HTML
+│   ├── js/
+│   │   ├── app.js           # Initialisation & routing
+│   │   ├── data-manager.js  # Gestion données (localStorage)
+│   │   ├── calculator.js    # Calculs caloriques
+│   │   ├── theme-manager.js # Gestion des thèmes
+│   │   ├── components/
+│   │   │   └── gauge.js     # Composant jauge canvas
+│   │   └── screens/
+│   │       ├── dashboard.js # Écran tableau de bord
+│   │       ├── feeding.js   # Écran alimentation
+│   │       ├── aliments.js  # Écran base aliments
+│   │       └── params.js    # Écran paramètres
+│   ├── css/
+│   │   ├── variables.css    # Variables CSS (thème jaune)
+│   │   ├── base.css         # Styles de base
+│   │   ├── components.css   # Styles des composants
+│   │   ├── screens.css      # Styles des écrans
+│   │   └── themes/
+│   │       ├── light.css
+│   │       ├── night.css
+│   │       └── sea-night.css
+│   └── assets/
+│       └── icons/           # Icônes de l'application
+└── data/                    # Données locales (créé automatiquement)
+```
 
-- The database is created automatically on first run
-- The application runs on all network interfaces (0.0.0.0) for Raspberry Pi access
-- The gauge shows balance from -2000 to +2000 kcal range
-- Energy balance updates automatically every 30 seconds on the dashboard
+## Build
 
-## Troubleshooting
+### Build portable Windows (pas d'installation requise)
 
-- If the application doesn't start, check that port 5001 is not already in use
-- On macOS, port 5000 is often used by AirPlay Receiver - the app uses port 5001 to avoid conflicts
-- Make sure Python 3.7+ is installed: `python3 --version`
-- For Raspberry Pi, ensure the firewall allows connections on port 5001
+```bash
+npm run build
+```
+
+Cela créera un fichier exécutable portable dans `dist/`:
+- `Seanergie-1.0.0-portable.exe`
+
+### Build avec installateur
+
+```bash
+npm run build-installer
+```
+
+## Utilisation
+
+### 1. Configuration initiale
+1. Ouvrir l'écran "Paramètres"
+2. Définir l'heure de départ de la course
+3. Définir les calories par heure nécessaires (ex: 400 cal/h)
+4. Choisir un thème (recommandé: Nuit maritime pour navigation nocturne)
+
+### 2. Gestion de la base d'aliments
+1. Ouvrir l'écran "Aliments"
+2. La base contient déjà des aliments courants
+3. Ajouter des aliments personnalisés si nécessaire
+
+### 3. Enregistrement des consommations
+1. Ouvrir l'écran "Alimentation"
+2. Sélectionner un aliment
+3. Entrer la quantité en grammes
+4. Ajuster la date/heure si nécessaire (défaut: maintenant)
+5. Cliquer sur "Enregistrer"
+
+### 4. Suivi en temps réel
+1. Ouvrir l'écran "Tableau de bord"
+2. La jauge indique votre statut:
+   - **Gauche (rouge)** : Déficit calorique
+   - **Centre (jaune)** : Équilibré
+   - **Droite (vert)** : Surplus calorique
+3. L'application se met à jour automatiquement toutes les 60 secondes
+
+### 5. Réduire dans la barre système
+- Fermer la fenêtre pour réduire dans la barre système
+- L'icône change de couleur selon votre statut
+- Cliquer sur l'icône pour rouvrir l'application
+- Clic droit > Quitter pour fermer complètement
+
+## Formule de calcul
+
+```
+Calories attendues = (Heures écoulées) × (Calories par heure)
+Calories consommées = Σ (Quantité / 100 × Calories de l'aliment / 100g)
+Balance = Calories consommées - Calories attendues
+
+Statut:
+- Balance < -100 cal → Déficit (rouge)
+- -100 ≤ Balance ≤ +100 → Équilibré (jaune)
+- Balance > +100 cal → Surplus (vert)
+```
+
+## Stockage des données
+
+Les données sont stockées localement dans le navigateur (localStorage):
+- **settings** : Configuration (heure départ, cal/h, thème)
+- **aliments** : Base de données des aliments
+- **consumptions** : Historique des consommations
+
+En mode portable, les données persistent entre les sessions.
+
+## Développement futur
+
+### Améliorations possibles
+- Export CSV des données
+- Graphiques de tendance
+- Profils multiples pour différentes courses
+- Détails nutritionnels (protéines, glucides, lipides)
+- Synchronisation cloud
+- Application mobile compagnon
+- Alertes personnalisables
+
+## Technologies utilisées
+
+- **Electron** : Framework d'application desktop
+- **HTML/CSS/JavaScript** : Interface utilisateur
+- **Canvas API** : Rendu de la jauge
+- **Web Components** : Composants réutilisables
+- **localStorage** : Persistence des données
+- **electron-builder** : Build et packaging
+
+## Licence
+
+MIT
+
+## Auteur
+
+Constantin Talandier
+
+---
+
+**Note** : Cette application est conçue pour être utilisée en mer pendant des courses de voile. Assurez-vous d'avoir des sauvegardes de vos données importantes et testez l'application dans des conditions réelles avant une course.

@@ -1,0 +1,6 @@
+/* Light Theme - Yellow/Gold (Default theme, minimal overrides needed) */
+
+[data-theme="light"] {
+  /* Light theme uses default variables from variables.css */
+  /* No overrides needed as base is already light/yellow theme */
+}

@@ -1,0 +1,41 @@
+/* Sea-Night Theme - Red spectrum for night vision preservation */
+
+[data-theme="sea-night"] {
+  /* Primary Colors - All red tones */
+  --color-primary: #dc2626;      /* Rouge vif */
+  --color-primary-dark: #991b1b;
+  --color-primary-light: #f87171;
+
+  /* Backgrounds - Very dark red/black */
+  --bg-primary: #1a0000;         /* Noir-rouge */
+  --bg-secondary: #2d0000;       /* Rouge très foncé */
+  --bg-card: #2d0000;            /* Rouge très foncé */
+  --bg-input: #4d0000;           /* Rouge foncé */
+
+  /* Text Colors - Red tones */
+  --text-primary: #ff6b6b;       /* Rouge clair */
+  --text-secondary: #ff9999;     /* Rose clair */
+  --text-muted: #cc6666;         /* Rouge-rose */
+  --text-inverse: #1a0000;       /* Noir-rouge */
+
+  /* Status Colors - Red spectrum */
+  --color-success: #b91c1c;      /* Rouge pour succès */
+  --color-warning: #dc2626;      /* Rouge pour warning */
+  --color-danger: #7f1d1d;       /* Rouge sombre pour danger */
+  --color-info: #ef4444;         /* Rouge pour info */
+
+  /* Borders */
+  --border-color: #4d0000;       /* Rouge foncé */
+
+  /* Gauge Colors - Red tones but keep deficit/surplus distinction */
+  --gauge-deficit: #7f1d1d;      /* Rouge très sombre (déficit) */
+  --gauge-balanced: #dc2626;     /* Rouge moyen (équilibré) */
+  --gauge-surplus: #f87171;      /* Rouge clair (surplus) */
+  --gauge-bg: #4d0000;           /* Rouge foncé */
+  --gauge-needle: #ff6b6b;       /* Rouge clair */
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.7);
+}
