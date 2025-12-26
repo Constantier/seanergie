@@ -4,7 +4,6 @@
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
-const pngToIco = require('png-to-ico');
 
 // Create icons directory if it doesn't exist
 const iconsDir = path.join(__dirname, 'src', 'assets', 'icons');
@@ -61,20 +60,6 @@ async function createAppIcon() {
     .toFile(filepath);
 
   console.log(`Created: ${filepath}`);
-
-  // Create .ico file using png-to-ico (proper Windows ICO format)
-  const icoPath = path.join(iconsDir, 'icon.ico');
-  try {
-    const icoBuffer = await pngToIco([filepath]);
-    fs.writeFileSync(icoPath, icoBuffer);
-    console.log(`Created: ${icoPath}`);
-  } catch (error) {
-    console.error('Error creating ICO file:', error);
-    console.log('Trying alternative method...');
-    // Fallback: copy PNG as ICO (will work but not ideal)
-    fs.copyFileSync(filepath, icoPath);
-    console.log(`Created: ${icoPath} (PNG fallback)`);
-  }
 }
 
 // Main function
