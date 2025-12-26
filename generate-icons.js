@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
+const pngToIco = require('png-to-ico');
 
 // Create icons directory if it doesn't exist
 const iconsDir = path.join(__dirname, 'src', 'assets', 'icons');
@@ -42,33 +43,38 @@ async function createPngIcon(color, filename, size = 32) {
   console.log(`Created: ${filepath}`);
 }
 
-// Create main app icon
+// Create main app icon from img.png
 async function createAppIcon() {
-  const svg = `
-    <svg width="256" height="256">
-      <rect width="256" height="256" fill="#f59e0b" rx="32"/>
-      <text x="128" y="190" font-family="Arial, sans-serif" font-size="160" font-weight="bold"
-            fill="#78350f" text-anchor="middle">S</text>
-    </svg>
-  `;
+  const sourcePath = path.join(__dirname, 'img.png');
+
+  // Check if img.png exists
+  if (!fs.existsSync(sourcePath)) {
+    console.error('Error: img.png not found in root directory');
+    process.exit(1);
+  }
 
   const filepath = path.join(iconsDir, 'icon.png');
 
-  await sharp(Buffer.from(svg))
+  await sharp(sourcePath)
     .resize(256, 256)
     .png()
     .toFile(filepath);
 
   console.log(`Created: ${filepath}`);
 
-  // Create .ico file (256x256 PNG works as ICO for Electron)
+  // Create .ico file using png-to-ico (proper Windows ICO format)
   const icoPath = path.join(iconsDir, 'icon.ico');
-  await sharp(Buffer.from(svg))
-    .resize(256, 256)
-    .png()
-    .toFile(icoPath);
-
-  console.log(`Created: ${icoPath}`);
+  try {
+    const icoBuffer = await pngToIco([filepath]);
+    fs.writeFileSync(icoPath, icoBuffer);
+    console.log(`Created: ${icoPath}`);
+  } catch (error) {
+    console.error('Error creating ICO file:', error);
+    console.log('Trying alternative method...');
+    // Fallback: copy PNG as ICO (will work but not ideal)
+    fs.copyFileSync(filepath, icoPath);
+    console.log(`Created: ${icoPath} (PNG fallback)`);
+  }
 }
 
 // Main function

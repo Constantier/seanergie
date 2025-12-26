@@ -15,48 +15,25 @@ const ParamsScreen = {
       });
     }
 
-    // Set up update check button
-    const updateBtn = document.getElementById('check-updates-btn');
-    if (updateBtn && window.electronAPI) {
-      updateBtn.addEventListener('click', () => {
-        this.checkForUpdates();
-      });
-    }
+    // Load app version
+    this.loadAppVersion();
   },
 
-  async checkForUpdates() {
-    const statusEl = document.getElementById('update-status');
-    const btnEl = document.getElementById('check-updates-btn');
-
-    if (!window.electronAPI || !window.electronAPI.checkForUpdates) {
-      statusEl.textContent = 'Mises à jour non disponibles dans cette version.';
-      return;
-    }
-
-    btnEl.disabled = true;
-    statusEl.textContent = 'Vérification en cours...';
-
-    try {
-      const result = await window.electronAPI.checkForUpdates();
-
-      if (result.available) {
-        statusEl.textContent = `Nouvelle version ${result.version} disponible !`;
-        statusEl.style.color = 'var(--color-success)';
-      } else if (result.message) {
-        statusEl.textContent = result.message;
-        statusEl.style.color = 'var(--text-muted)';
-      } else if (result.error) {
-        statusEl.textContent = `Erreur: ${result.error}`;
-        statusEl.style.color = 'var(--color-danger)';
-      } else {
-        statusEl.textContent = 'Vous avez la dernière version.';
-        statusEl.style.color = 'var(--text-muted)';
+  async loadAppVersion() {
+    if (window.electronAPI && window.electronAPI.getAppVersion) {
+      try {
+        const version = await window.electronAPI.getAppVersion();
+        const versionEl = document.getElementById('app-version');
+        if (versionEl) {
+          versionEl.textContent = version;
+        }
+      } catch (error) {
+        console.error('Error loading app version:', error);
+        const versionEl = document.getElementById('app-version');
+        if (versionEl) {
+          versionEl.textContent = 'Erreur';
+        }
       }
-    } catch (error) {
-      statusEl.textContent = `Erreur: ${error.message}`;
-      statusEl.style.color = 'var(--color-danger)';
-    } finally {
-      btnEl.disabled = false;
     }
   },
 

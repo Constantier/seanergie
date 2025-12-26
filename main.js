@@ -1,14 +1,9 @@
 const { app, BrowserWindow, Tray, Menu, ipcMain, nativeImage, dialog } = require('electron');
-const { autoUpdater } = require('electron-updater');
 const path = require('path');
 
 let mainWindow;
 let tray;
 let isQuitting = false;
-
-// Configure auto-updater
-autoUpdater.autoDownload = false;
-autoUpdater.autoInstallOnAppQuit = true;
 
 // Determine data path (portable mode support)
 const isDev = !app.isPackaged;
@@ -20,6 +15,9 @@ const dataPath = isPortable
 
 // Make data path available to renderer via IPC
 ipcMain.handle('get-data-path', () => dataPath);
+
+// Get app version from package.json
+ipcMain.handle('get-app-version', () => app.getVersion());
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -125,77 +123,10 @@ ipcMain.on('update-tray-icon', (event, status) => {
   }
 });
 
-// Auto-updater event handlers
-autoUpdater.on('update-available', (info) => {
-  dialog.showMessageBox(mainWindow, {
-    type: 'info',
-    title: 'Mise à jour disponible',
-    message: `Une nouvelle version ${info.version} est disponible !`,
-    detail: 'Voulez-vous télécharger la mise à jour maintenant ?',
-    buttons: ['Oui', 'Plus tard']
-  }).then((result) => {
-    if (result.response === 0) {
-      autoUpdater.downloadUpdate();
-    }
-  });
-});
-
-autoUpdater.on('update-not-available', () => {
-  // Silently ignore - no update available
-});
-
-autoUpdater.on('download-progress', (progressObj) => {
-  let message = `Téléchargement: ${Math.round(progressObj.percent)}%`;
-  mainWindow.setProgressBar(progressObj.percent / 100);
-  mainWindow.webContents.send('update-download-progress', progressObj);
-});
-
-autoUpdater.on('update-downloaded', () => {
-  mainWindow.setProgressBar(-1);
-  dialog.showMessageBox(mainWindow, {
-    type: 'info',
-    title: 'Mise à jour prête',
-    message: 'La mise à jour a été téléchargée.',
-    detail: 'L\'application sera mise à jour au prochain redémarrage.',
-    buttons: ['Redémarrer maintenant', 'Plus tard']
-  }).then((result) => {
-    if (result.response === 0) {
-      isQuitting = true;
-      autoUpdater.quitAndInstall();
-    }
-  });
-});
-
-autoUpdater.on('error', (err) => {
-  console.error('Erreur de mise à jour:', err);
-});
-
-// IPC handler for manual update check
-ipcMain.handle('check-for-updates', async () => {
-  if (isDev) {
-    return { available: false, message: 'Mises à jour désactivées en développement' };
-  }
-  try {
-    const result = await autoUpdater.checkForUpdates();
-    return { available: true, version: result.updateInfo.version };
-  } catch (error) {
-    return { available: false, error: error.message };
-  }
-});
-
 // App lifecycle
 app.whenReady().then(() => {
   createWindow();
   createTray();
-
-  // Check for updates on app start (but not in dev mode)
-  if (!isDev) {
-    setTimeout(() => {
-      autoUpdater.checkForUpdates().catch(err => {
-        console.error('Update check failed:', err);
-      });
-    }, 5000); // Wait 5 seconds after app starts
-  }
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {

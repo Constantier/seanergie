@@ -8,9 +8,6 @@ contextBridge.exposeInMainWorld('electronAPI', {
   // Update system tray icon based on calorie status
   updateTrayIcon: (status) => ipcRenderer.send('update-tray-icon', status),
 
-  // Check for app updates
-  checkForUpdates: () => ipcRenderer.invoke('check-for-updates'),
-
-  // Listen for update download progress
-  onUpdateProgress: (callback) => ipcRenderer.on('update-download-progress', (event, progress) => callback(progress))
+  // Get app version from package.json
+  getAppVersion: () => ipcRenderer.invoke('get-app-version')
 });
