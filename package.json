@@ -1,6 +1,6 @@
 {
   "name": "seanergie",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Suivi calorique pour navigateurs en course",
   "main": "main.js",
   "scripts": {
