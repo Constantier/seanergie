@@ -26,7 +26,7 @@
     "url": "https://github.com/YOUR_USERNAME/seanergie.git"
   },
   "devDependencies": {
-    "electron": "^28.0.0",
+    "electron": "^39.8.4",
     "electron-builder": "^24.9.1",
     "png-to-ico": "^3.0.1",
     "sharp": "^0.33.0"
